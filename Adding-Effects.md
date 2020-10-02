@@ -47,10 +47,16 @@ In order to add your effect to the pool, and properly attach it to your syringe,
 Those are the main arguments used to register a new syringe effect, however there's 3 other arguments that dictate the internal workings of your syringe.
 
 * Effect: Is a table of contents, every index represents a callback.
+  * You can have as many functions as you want in your Effect table, but you need to write them like this, one for each subtable, and only one.
 ```lua
 Effect = {
     {
         Function = function(_, player) -- the blank space is necessary, for context [mod:function(player)] is the same as [mod.function(_, player)].
+            -- This bit of code is useful if you want to make your mod True Co-op compatible.
+            local self = MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName]
+            if not player:GetData().SyringeEffects[self.ID] then return end
+
+            -- The actual effect.
             player.Damage = player.Damage * 1.5
         end,
         Callback = ModCallbacks.MC_EVALUATE_CACHE,
@@ -58,6 +64,9 @@ Effect = {
     },
     {
         Function = function(_, player, amount, flags, source)
+            local self = MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName]
+            if not player:GetData().SyringeEffects[self.ID] then return end
+
             if not source.Entity:IsBoss() then
                 return false
             end
@@ -66,4 +75,3 @@ Effect = {
         Arg1 = EntityType.ENTITY_PLAYER,
     },
 ```
-  * You can have as many functions as you want in your Effect table, but you need to write them like this, one for each subtable, and only one.
