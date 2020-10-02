@@ -91,6 +91,7 @@ Those are the main arguments used to register a new syringe effect, however ther
         Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
     end,
     ```
+  * This function always passes the Syringe Color as an argument.
   * This argument is mandatory.
 * Post: Used for triggering an effect when the syringe timer runs out.
   * ```lua
