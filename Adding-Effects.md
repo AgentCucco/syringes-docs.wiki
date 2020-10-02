@@ -1,13 +1,13 @@
 ## Registering a new Effect.
 ```lua
-MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName] = {
-    ID = MOD_SYRINGES.TOT_SYR.SyringeName, -- 
-    Type = MOD_SYRINGES.TYPES.Positive,
+M_SYR.EFF_TAB[M_SYR.TOT_SYR.SyringeName] = {
+    ID = M_SYR.TOT_SYR.SyringeName, -- 
+    Type = M_SYR.TYPES.Positive,
     Name = "Syringe Name",
     Description = "Syringe Name",
     EIDDescription = "\3 Does a funny effect",
     Duration = 1800,
-    Counterpart = MOD_SYRINGES.TOT_SYR.DPSDampener,
+    Counterpart = M_SYR.TOT_SYR.DPSDampener,
     Weight = 1,
     Exclusive = true,
 	
@@ -30,7 +30,7 @@ MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName] = {
     end,
 }
 ```
-In order to add your effect to the pool, and properly attach it to your syringe, you need to add it to the corresponding index of my Effect Table. this is done by writing `MOD_SYRINGES.EFF_TABLE[Index] = {}`, where Index equals your custom ID, as seen above.
+In order to add your effect to the pool, and properly attach it to your syringe, you need to add it to the corresponding index of my Effect Table. this is done by writing `M_SYR.EFF_TABLE[Index] = {}`, where Index equals your custom ID, as seen above.
 
 * ID: The ID previously registered with GetSyringeIdByName().
 * Type: The type of syringe you want it to be, there's 3 types.
@@ -54,7 +54,7 @@ Those are the main arguments used to register a new syringe effect, however ther
         {
             Function = function(_, player) -- the blank space is necessary, for context [mod:function(player)] is the same as [mod.function(_, player)].
                 -- This bit of code is useful if you want to make your mod True Co-op compatible.
-                local self = MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName]
+                local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.SyringeName]
                 if not player:GetData().SyringeEffects[self.ID] then return end
 
                 -- The actual effect.
@@ -65,7 +65,7 @@ Those are the main arguments used to register a new syringe effect, however ther
         },
         {
             Function = function(_, player, amount, flags, source)
-                local self = MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName]
+                local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.SyringeName]
                 if not player:GetData().SyringeEffects[self.ID] then return end
 
                 if not source.Entity:IsBoss() then
@@ -83,11 +83,11 @@ Those are the main arguments used to register a new syringe effect, however ther
   * ```lua
     OnUse = function(idx)
         -- Initialize the syringe.
-        local player = MOD_SYRINGES.GetPlayerUsingActive()
+        local player = M_SYR.GetPlayerUsingActive()
         local pData = player:GetData()
         player:AnimateCard(idx, "UseItem") -- Used for Neutral syringes
         pData.HoldingSyringe = idx -- Used for Neutral syringes
-        MOD_SYRINGES.PlayNeutral(pData.SyringePIdx, idx) -- Used for Neutral syringes
+        M_SYR.PlayNeutral(pData.SyringePIdx, idx) -- Used for Neutral syringes
         Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
     end,
     ```
