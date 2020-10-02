@@ -1,0 +1,46 @@
+## Register a new Syringe.
+```lua
+M_SYR.GetSyringeIdByName(name):
+```
+* Takes a string as an argument.
+* If the syringe already exists, returns the ID attached to it, if it doesn't, registers a new syringe.
+### Example:
+```lua
+M_SYR.TOT_SYR.SyringeName = M_SYR.GetSyringeIdByName("Syringe Name")```
+
+## Get the player using an item or card.
+```lua
+M_SYR.GetPlayerUsingActive(itemID)
+```
+* Will check which player is currently holding an item, card or pill in the air.
+* If an Item ID is provided, it will only check which player is specifically holding that collectible.
+### Example:
+```lua
+-- Syringe effect setup
+    OnUse = function(idx)
+        local player = M_SYR.GetPlayerUsingItem()
+        player:AddHearts(2)
+    end
+-- Syringe effect setup end
+```
+
+## Play a Neutral syringe animation
+```lua
+M_SYR.PlayNeutral(pIndex, sIndex)
+```
+* Will play the player pickup animation for a syringe, commonly used when a Neural syringe is used.
+* Takes the player index (pData.SyringePIdx) as an argument.
+* Takes the syringe color (card subtype) as an argument.
+### Example:
+```lua
+-- Syringe effect setup
+    OnUse = function(idx)
+        local player = M_SYR.GetPlayerUsingItem()
+        local pData = player:GetData()
+        player:AnimateCard(idx, "UseItem")
+        pData.HoldingSyringe = idx
+        M_SYR.PlayNeutral(pData.SyringePIdx, idx)
+        Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
+    end
+-- Syringe effect setup end
+```
