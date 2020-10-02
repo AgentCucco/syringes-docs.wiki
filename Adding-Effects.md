@@ -34,9 +34,9 @@ In order to add your effect to the pool, and properly attach it to your syringe,
 * ID: The ID previously registered with GetSyringeIdByName().
 
 * Type: The type of syringe you want it to be, there's 3 types.
- * Positive: Gives a buff to the player, will proc a Withdrawal effect.
- * Negative: Gives a debuff to the player, will be replaced by Dealers' Jacket.
- * Neutral: Gives both a buff and debuff to the player, will not be replaced by Dealers' Jacket and won't proc a Withdrawal effect.
+  * Positive: Gives a buff to the player, will proc a Withdrawal effect.
+  * Negative: Gives a debuff to the player, will be replaced by Dealers' Jacket.
+  * Neutral: Gives both a buff and debuff to the player, will not be replaced by Dealers' Jacket and won't proc a Withdrawal effect.
 
 * Name: The name you want your syringe to have when held on your inventory, or using External Item Descriptions.
 
