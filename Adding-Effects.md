@@ -1,4 +1,4 @@
-# Registering a new Effect.
+## Registering a new Effect.
 ```lua
 MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName] = {
     ID = MOD_SYRINGES.TOT_SYR.SyringeName, -- 
@@ -45,7 +45,7 @@ In order to add your effect to the pool, and properly attach it to your syringe,
 * Weight: The rarity of your syringe, how often do you want it to spawn. Default is 1.
 * Exclusive (optional): If you want your syringe to not be found by normal means. Usually used for unique counterparts.
 
-# Effect Functions
+## Effect Functions
 Those are the main arguments used to register a new syringe effect, however there's 3 other arguments that dictate the internal workings of your syringe.
 
 * Effect: Is a table of contents, every index represents a callback.
