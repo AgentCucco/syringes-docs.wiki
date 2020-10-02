@@ -79,15 +79,15 @@ Those are the main arguments used to register a new syringe effect, however ther
   * This argument is mandatory.
 * OnUse: Unlike Effect, it's not a table, it's just a standalone function. This is usually used to initialize any variables your syringe needs, and also proc a sound.
   * ```lua
-        OnUse = function(idx)
-            -- Initialize the syringe.
-            local player = MOD_SYRINGES.GetPlayerUsingActive()
-            local pData = player:GetData()
-            player:AnimateCard(idx, "UseItem") -- Used for Neutral syringes
-            pData.HoldingSyringe = idx -- Used for Neutral syringes
-            MOD_SYRINGES.PlayNeutral(pData.SyringePIdx, idx) -- Used for Neutral syringes
-            Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
-        end,
+    OnUse = function(idx)
+        -- Initialize the syringe.
+        local player = MOD_SYRINGES.GetPlayerUsingActive()
+        local pData = player:GetData()
+        player:AnimateCard(idx, "UseItem") -- Used for Neutral syringes
+        pData.HoldingSyringe = idx -- Used for Neutral syringes
+        MOD_SYRINGES.PlayNeutral(pData.SyringePIdx, idx) -- Used for Neutral syringes
+        Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
+    end,
     ```
   * This argument is mandatory.
 * Post: Used for triggering an effect when the syringe timer runs out.
