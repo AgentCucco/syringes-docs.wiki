@@ -4,7 +4,7 @@ M_SYR.GetSyringeIdByName(name):
 ```
 * Takes a string as an argument.
 * If the syringe already exists, returns the ID attached to it, if it doesn't, registers a new syringe.
-### Example:
+**Example:**
 ```lua
 M_SYR.TOT_SYR.SyringeName = M_SYR.GetSyringeIdByName("Syringe Name")
 ```
@@ -15,7 +15,7 @@ M_SYR.GetPlayerUsingActive(itemID)
 ```
 * Will check which player is currently holding an item, card or pill in the air.
 * If an Item ID is provided, it will only check which player is specifically holding that collectible.
-### Example:
+**Example:**
 ```lua
 -- Syringe effect setup
     OnUse = function(idx)
@@ -32,7 +32,7 @@ M_SYR.PlayNeutral(pIndex, sIndex)
 * Will play the player pickup animation for a syringe, commonly used when a Neural syringe is used.
 * Takes the player index (pData.SyringePIdx) as an argument.
 * Takes the syringe color (card subtype) as an argument.
-### Example:
+**Example:**
 ```lua
 -- Syringe effect setup
     OnUse = function(idx)
