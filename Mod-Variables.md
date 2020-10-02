@@ -12,6 +12,13 @@ EntityPlayer:GetData().SyringeEffects
 * This variable is a table, containing all of the syringe effects the player has active.
 * The effects are listed by Syringe ID, so you can access them by doing `EntityPlayer:GetData().SyringeEffects[SyringeID]`
 ```lua
+M_SYR.TYPES
+```
+* A table of contents, containing all of the different syringe type enumerations.
+  * Positive = 1
+  * Negative = 2
+  * Neutral = 3
+```lua
 M_SYR.TOT_SYR
 ```
 * A table of contents, containing all of the registered syringes by order of ID.
