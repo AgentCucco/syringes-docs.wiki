@@ -42,36 +42,60 @@ In order to add your effect to the pool, and properly attach it to your syringe,
 * Duration: Duration is written in frames, there's 30 frames per second. For example 1800 equals 60 seconds.
 * Counterpart (optional): Used for the mod to know what positive or negative counterpart your syringe should have.
 * Weight: The rarity of your syringe, how often do you want it to spawn. Default is 1.
-* Exclusive: If you want your syringe to not be found by normal means. Usually used for unique counterparts.
+* Exclusive (optional): If you want your syringe to not be found by normal means. Usually used for unique counterparts.
 
 Those are the main arguments used to register a new syringe effect, however there's 3 other arguments that dictate the internal workings of your syringe.
 
 * Effect: Is a table of contents, every index represents a callback.
+  * ```lua
+    Effect = {
+        {
+            Function = function(_, player) -- the blank space is necessary, for context [mod:function(player)] is the same as [mod.function(_, player)].
+                -- This bit of code is useful if you want to make your mod True Co-op compatible.
+                local self = MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName]
+                if not player:GetData().SyringeEffects[self.ID] then return end
+
+                -- The actual effect.
+                player.Damage = player.Damage * 1.5
+            end,
+            Callback = ModCallbacks.MC_EVALUATE_CACHE,
+            Arg1 = CacheFlag.CACHE_DAMAGE,
+        },
+        {
+            Function = function(_, player, amount, flags, source)
+                local self = MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName]
+                if not player:GetData().SyringeEffects[self.ID] then return end
+
+                if not source.Entity:IsBoss() then
+                    return false
+                end
+            end,
+            Callback = ModCallbacks.MC_ENTITY_TAKE_DMG,
+            Arg1 = EntityType.ENTITY_PLAYER,
+        },
+    },
+    ```
   * You can have as many functions as you want in your Effect table, but you need to write them like this, one for each subtable, and only one.
-```lua
-Effect = {
-    {
-        Function = function(_, player) -- the blank space is necessary, for context [mod:function(player)] is the same as [mod.function(_, player)].
-            -- This bit of code is useful if you want to make your mod True Co-op compatible.
-            local self = MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName]
-            if not player:GetData().SyringeEffects[self.ID] then return end
-
-            -- The actual effect.
-            player.Damage = player.Damage * 1.5
+  * This argument is mandatory.
+* OnUse: Unlike Effect, it's not a table, it's just a standalone function. This is usually used to initialize any variables your syringe needs, and also proc a sound.
+  * ```lua
+        OnUse = function(idx)
+            -- Initialize the syringe.
+            local player = MOD_SYRINGES.GetPlayerUsingActive()
+            local pData = player:GetData()
+            player:AnimateCard(idx, "UseItem") -- Used for Neutral syringes
+            pData.HoldingSyringe = idx -- Used for Neutral syringes
+            MOD_SYRINGES.PlayNeutral(pData.SyringePIdx, idx) -- Used for Neutral syringes
+            Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
         end,
-        Callback = ModCallbacks.MC_EVALUATE_CACHE,
-        Arg1 = CacheFlag.CACHE_DAMAGE,
-    },
-    {
-        Function = function(_, player, amount, flags, source)
-            local self = MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName]
-            if not player:GetData().SyringeEffects[self.ID] then return end
-
-            if not source.Entity:IsBoss() then
-                return false
-            end
-        end,
-        Callback = ModCallbacks.MC_ENTITY_TAKE_DMG,
-        Arg1 = EntityType.ENTITY_PLAYER,
-    },
-```
+    ```
+  * This argument is mandatory.
+* Post: Used for triggering an effect when the syringe timer runs out.
+  * ```lua
+    Post = function(player)
+        player:AddCacheFlags(CacheFlag.CACHE_DAMAGE | CacheFlag.CACHE_FIREDELAY)
+        player:EvaluateItems()
+    end,
+    ```
+  * This function always passes the player as an argument, so no need to register them.
+  * This argument is optional.
