@@ -43,3 +43,17 @@ In order to add your effect to the pool, and properly attach it to your syringe,
 * Counterpart (optional): Used for the mod to know what positive or negative counterpart your syringe should have.
 * Weight: The rarity of your syringe, how often do you want it to spawn. Default is 1.
 * Exclusive: If you want your syringe to not be found by normal means. Usually used for unique counterparts.
+
+Those are the main arguments used to register a new syringe effect, however there's 3 other arguments that dictate the internal workings of your syringe.
+
+* Effect: Is a table of contents, every index represents a callback.
+  * ```lua
+    
+		[1] = {
+			Function = function()
+				-- Runs while the effect is active
+			end,
+			Callback = callback,
+			Arg1 = value,
+		},
+```
