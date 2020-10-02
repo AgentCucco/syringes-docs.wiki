@@ -11,7 +11,7 @@ MOD_SYRINGES.EFF_TAB[MOD_SYRINGES.TOT_SYR.SyringeName] = {
     Exclusive = true,
 	
     Effect = {
-        [1] = {
+        {
             Function = function()
                 -- Runs while the effect is active
             end,
@@ -47,13 +47,23 @@ In order to add your effect to the pool, and properly attach it to your syringe,
 Those are the main arguments used to register a new syringe effect, however there's 3 other arguments that dictate the internal workings of your syringe.
 
 * Effect: Is a table of contents, every index represents a callback.
-  * ```lua
-    
-		[1] = {
-			Function = function()
-				-- Runs while the effect is active
-			end,
-			Callback = callback,
-			Arg1 = value,
-		},
+```lua
+Effect = {
+    {
+        Function = function(_, player) -- the blank space is necessary, for context [mod:function(player)] is the same as [mod.function(_, player)].
+            player.Damage = player.Damage * 1.5
+        end,
+        Callback = ModCallbacks.MC_EVALUATE_CACHE,
+        Arg1 = CacheFlag.CACHE_DAMAGE,
+    },
+    {
+        Function = function(_, player, amount, flags, source)
+            if not source.Entity:IsBoss() then
+                return false
+            end
+        end,
+        Callback = ModCallbacks.MC_ENTITY_TAKE_DMG,
+        Arg1 = EntityType.ENTITY_PLAYER,
+    },
 ```
+  * You can have as many functions as you want in your Effect table, but you need to write them like this, one for each subtable, and only one.
