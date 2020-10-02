@@ -6,7 +6,8 @@ M_SYR.GetSyringeIdByName(name):
 * If the syringe already exists, returns the ID attached to it, if it doesn't, registers a new syringe.
 ### Example:
 ```lua
-M_SYR.TOT_SYR.SyringeName = M_SYR.GetSyringeIdByName("Syringe Name")```
+M_SYR.TOT_SYR.SyringeName = M_SYR.GetSyringeIdByName("Syringe Name")
+```
 
 ## Get the player using an item or card.
 ```lua
