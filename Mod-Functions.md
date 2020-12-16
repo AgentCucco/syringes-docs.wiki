@@ -132,7 +132,7 @@ M_SYR.UpdateDescription(syrID, description, name)
         player:AnimateSad()
         Sfx:Play(SoundEffect.SOUND_THUMBS_DOWN, 1, 0, false, 1)
         
-        player:AddSoulHearts(2)
+        player:AddCoins(-1)
         
         -- Reset the old good syringe.
         M_SYR.CurrentIDPool[idx].Syringe = self.Counterpart
