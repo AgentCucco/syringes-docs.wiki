@@ -63,7 +63,7 @@ Those are the main arguments used to register a new syringe effect, however ther
             Function = function(_, player) -- the blank space is necessary, for context [mod:function(player)] is the same as [mod.function(_, player)].
                 -- This bit of code is useful if you want to make your mod True Co-op compatible.
                 local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.SyringeName]
-                if not player:GetData().SyringeEffects[self.ID] then return end
+                if not M_SYR.CheckForEffect(player, self.ID) then return end
 
                 -- The actual effect.
                 player.Damage = player.Damage * 1.5
@@ -74,7 +74,7 @@ Those are the main arguments used to register a new syringe effect, however ther
         {
             Function = function(_, player, amount, flags, source)
                 local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.SyringeName]
-                if not player:GetData().SyringeEffects[self.ID] then return end
+                if not M_SYR.CheckForEffect(player, self.ID) then return end
 
                 if not source.Entity:IsBoss() then
                     return false
