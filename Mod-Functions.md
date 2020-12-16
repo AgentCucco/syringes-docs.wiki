@@ -98,7 +98,6 @@ M_SYR.SetDuration(player, syrID, duration)
 * `duration`: The duration you want to set the effect to (Only uses `integers`).
 * **Example:**
 ```lua
-
 -- Syringe effect setup
 Function = function(_, pill)
     local player = M_SYR.GetPlayerUsingItem()
@@ -111,5 +110,36 @@ Function = function(_, pill)
     end
 end,
 Callback = ModCallbacks.MC_USE_PILL,
+-- Syringe effect setup end
+```
+
+## Change a syringe's description or name.
+```lua
+M_SYR.UpdateDescription(syrID, description, name)
+```
+* Sets a duration for a specified syringe.
+* `syrID`: The syringe effect (syringe id).
+* `description`: A string used to define the syringe description. Uses EID format.
+* `name`: A string used to define the syringe name.
+* **Example:**
+```lua
+-- Syringe effect setup
+    OnUse = function(idx)
+        -- Initialize the syringe.
+        local player = M_SYR.GetPlayerUsingActive()
+        local CurSyringe = M_SYR.CurrentIDPool[idx]
+        local self = M_SYR.EFF_TAB[CurSyringe.Syringe]
+        player:AnimateSad()
+        Sfx:Play(SoundEffect.SOUND_THUMBS_DOWN, 1, 0, false, 1)
+        
+        player:AddSoulHearts(2)
+        
+        -- Reset the old good syringe.
+        M_SYR.CurrentIDPool[idx].Syringe = self.Counterpart
+        M_SYR.CurrentRunPool[CurSyringe.Index].Syringe = self.Counterpart
+        
+        local self2 = M_SYR.EFF_TAB[self.Counterpart]
+        M_SYR.UpdateDescription(idx, self2.EIDDescription, self2.Name)
+    end,
 -- Syringe effect setup end
 ```
