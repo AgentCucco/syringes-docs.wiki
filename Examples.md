@@ -19,7 +19,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.DPSBoost] = {
         [1] = {
             Function = function(_, player)
                 local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.DPSBoost]
-                if not player:GetData().SyringeEffects[self.ID] then return end
+                if not M_SYR.CheckForEffect(player, self.ID) then return end
                 
                 player.Damage = player.Damage * 1.7
             end,
@@ -29,7 +29,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.DPSBoost] = {
         [2] = {
             Function = function(_, player)
                 local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.DPSBoost]
-                if not player:GetData().SyringeEffects[self.ID] then return end
+                if not M_SYR.CheckForEffect(player, self.ID) then return end
                 
                 player.MaxFireDelay = math.ceil(player.MaxFireDelay * 0.7)
             end,
@@ -64,7 +64,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.Diuretic] = {
     Type = M_SYR.TYPES.Negative,
     Name = "Diuretic",
     Description = "Diuretic",
-    EIDDescription = "\2 50% of tears fired will not spawn",
+    EIDDescription = "\2 25% of tears fired will not spawn",
     Duration = 1200,
     Counterpart = M_SYR.TOT_SYR.Electrolytes,
     Weight = 1,
@@ -76,7 +76,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.Diuretic] = {
             
                 local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.Diuretic]
                 
-                if tear.Parent:GetData().SyringeEffects[self.ID] and ModRNG:RandomFloat() > 0.5 then
+                if M_SYR.CheckForEffect(tear.Parent, self.ID) and ModRNG:RandomFloat() <= 0.25 then
                     tear:Remove()
                 end
             end,
@@ -103,14 +103,14 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.VampiricBlood] = {
     Name = "Vampiric Blood",
     Description = "Vampiric Blood",
     EIDDescription = "\1 Every kill restores 1/2 a red heart #\2 You lose 1/2 red heart every 10 seconds",
-    Duration = 2400,
+    Duration = 1500,
     Weight = 1,
     
     Effect = {
         [1] = {
             Function = function(_, player)
                 local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.VampiricBlood]
-                local Timer = player:GetData().SyringeEffects[self.ID]
+                local Timer = M_SYR.GetDuration(player, self.ID, true)
                 if not Timer then return end
                 
                 --= Every 10 seconds, deal damage.
@@ -130,7 +130,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.VampiricBlood] = {
                 for p = 0, game:GetNumPlayers() - 1 do
                     local player = Isaac.GetPlayer(p)
                     
-                    if player:GetData().SyringeEffects[self.ID] then
+                    if M_SYR.CheckForEffect(player, self.ID) then
                         player:AddHearts(1)
                         Sfx:Play(SoundEffect.SOUND_VAMP_GULP, 1, 0, false, 1)
                         Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.HEART, 0, player.Position - Vector(0, 60 * player.SpriteScale.Y), Vector(0 ,0), player)
@@ -144,9 +144,6 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.VampiricBlood] = {
     OnUse = function(idx)
         -- Initialize the syringe.
         local player = M_SYR.GetPlayerUsingActive()
-        local pData = player:GetData()
-        player:AnimateCard(idx, "UseItem")
-        pData.HoldingSyringe = idx
         M_SYR.PlayNeutral(pData.SyringePIdx, idx)
         Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
     end,
@@ -200,7 +197,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.UltraDampener] = {
     Type = M_SYR.TYPES.Negative,
     Name = "Ultra Dampener",
     Description = "Ultra Dampener",
-    EIDDescription = "\2 -0.25 Speed #\2 -3.5 Range #\2 x1.1 Tear Delay #\2 x0.7 Damage #\2 -3 Luck",
+    EIDDescription = "\2 -0.25 Speed #\2 -3.5 Range #\2 x1.1 Tear Delay #\2 x0.85 Damage #\2 -3 Luck",
     Duration = 1200,
     Counterpart = M_SYR.TOT_SYR.UltraBoost,
     Exclusive = true,
@@ -209,7 +206,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.UltraDampener] = {
         [1] = {
             Function = function(_, player, cacheFlag)
                 local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.UltraDampener]
-                if not player:GetData().SyringeEffects[self.ID] then return end
+                if not M_SYR.CheckForEffect(player, self.ID) then return end
                 
                 if cacheFlag == CacheFlag.CACHE_SPEED then
                     player.MoveSpeed = player.MoveSpeed - 0.25
@@ -222,7 +219,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.UltraDampener] = {
                     player.MaxFireDelay = math.ceil(player.MaxFireDelay * 1.1)
                     
                 elseif cacheFlag == CacheFlag.CACHE_DAMAGE then
-                    player.Damage = player.Damage * 0.7
+                    player.Damage = player.Damage * 0.85
                     
                 elseif cacheFlag == CacheFlag.CACHE_LUCK then
                     player.Luck = player.Luck - 3
@@ -248,8 +245,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.UltraDampener] = {
         M_SYR.CurrentRunPool[CurSyringe.Index].Syringe = self.Counterpart
         
         local self2 = M_SYR.EFF_TAB[self.Counterpart]
-        
-        __eidEntityDescriptions["5.300." .. tostring(idx)] = {self2.Name, self2.EIDDescription}
+        M_SYR.UpdateDescription(idx, self2.EIDDescription, self2.Name)
     end,
     
     Post = function(player)
