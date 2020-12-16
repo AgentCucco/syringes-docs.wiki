@@ -144,7 +144,7 @@ M_SYR.EFF_TAB[M_SYR.TOT_SYR.VampiricBlood] = {
     OnUse = function(idx)
         -- Initialize the syringe.
         local player = M_SYR.GetPlayerUsingActive()
-        M_SYR.PlayNeutral(pData.SyringePIdx, idx)
+        M_SYR.PlayNeutral(player, idx)
         Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
     end,
 }
