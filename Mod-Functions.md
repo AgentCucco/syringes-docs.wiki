@@ -37,11 +37,16 @@ M_SYR.PlayNeutral(pIndex, sIndex)
 -- Syringe effect setup
     OnUse = function(idx)
         local player = M_SYR.GetPlayerUsingItem()
-        local pData = player:GetData()
-        player:AnimateCard(idx, "UseItem")
-        pData.HoldingSyringe = idx
-        M_SYR.PlayNeutral(pData.SyringePIdx, idx)
+        M_SYR.PlayNeutral(player, idx)
         Sfx:Play(SoundEffect.SOUND_THUMBSUP, 1, 0, false, 1)
     end
 -- Syringe effect setup end
 ```
+
+## Check if the player has an active syringe effect
+```lua
+function M_SYR.CheckForEffect(player, syrID)
+```
+* Returns `true` if the player has the specified syringe effect active, returns `nil` otherwise.
+* Takes player as an argument.
+* Takes the syringe color (card subtype) as an argument.
