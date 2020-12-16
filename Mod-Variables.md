@@ -11,7 +11,7 @@ M_SYR.PlayerSyringeEffects
 ```
 * A table of contents, containing all of the syringe effects the player has active.
 * The table is split into 4 subtables, one for each player.
-* The effects are listed by Syringe ID (as a string), so you can access them by doing `M_SYR.PlayerSyringeEffects[player:GetData().SyringePIndex][tostring(SyringeID)]`
+* The effects are listed by Syringe ID (as a string), so you can access them by doing `M_SYR.PlayerSyringeEffects[player:GetData().SyringePIdx][tostring(SyringeID)]`
 ```lua
 M_SYR.TYPES
 ```
