@@ -4,7 +4,7 @@ M_SYR.GetSyringeIdByName(name):
 ```
 * Takes a string as an argument.
 * If the syringe already exists, returns the ID attached to it, if it doesn't, registers a new syringe.
-**Example:**
+* **Example**
 ```lua
 M_SYR.TOT_SYR.SyringeName = M_SYR.GetSyringeIdByName("Syringe Name")
 ```
@@ -15,7 +15,7 @@ M_SYR.GetPlayerUsingActive(itemID)
 ```
 * Will check which player is currently holding an item, card or pill in the air.
 * If an Item ID is provided, it will only check which player is specifically holding that collectible.
-**Example:**
+* **Example**
 ```lua
 -- Syringe effect setup
     OnUse = function(idx)
@@ -32,7 +32,7 @@ M_SYR.PlayNeutral(pIndex, sIndex)
 * Will play the player pickup animation for a syringe, commonly used when a Neural syringe is used.
 * Takes the player index (pData.SyringePIdx) as an argument.
 * Takes the syringe color (card subtype) as an argument.
-**Example:**
+* **Example**
 ```lua
 -- Syringe effect setup
     OnUse = function(idx)
@@ -50,3 +50,18 @@ function M_SYR.CheckForEffect(player, syrID)
 * Returns `true` if the player has the specified syringe effect active, returns `nil` otherwise.
 * Takes player as an argument.
 * Takes the syringe color (card subtype) as an argument.
+* **Example**
+```lua
+Effect = {
+    [1] = {
+        Function = function(_, player)
+            local self = M_SYR.EFF_TAB[M_SYR.TOT_SYR.DPSBoost]
+            if not M_SYR.CheckForEffect(player, self.ID) then return end
+            
+                player.Damage = player.Damage * 1.7
+            end,
+            Callback = ModCallbacks.MC_EVALUATE_CACHE,
+            Arg1 = CacheFlag.CACHE_DAMAGE,
+    },
+},
+```
