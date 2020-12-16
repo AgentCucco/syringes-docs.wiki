@@ -7,10 +7,10 @@ EntityPlayer:GetData().SyringePIdx
 * This attribute is usually handled internally by the mod and should not be messed with.
 
 ```lua
-EntityPlayer:GetData().SyringeEffects
+M_SYR.PlayerSyringeEffects
 ```
-* This variable is a table, containing all of the syringe effects the player has active.
-* The effects are listed by Syringe ID, so you can access them by doing `EntityPlayer:GetData().SyringeEffects[SyringeID]`
+* A table of contents, containing all of the syringe effects the player has active.
+* The effects are listed by Syringe ID (as a string), so you can access them by doing `M_SYR.PlayerSyringeEffects[tostring(SyringeID)]`
 ```lua
 M_SYR.TYPES
 ```
