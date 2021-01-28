@@ -9,6 +9,18 @@ M_SYR.GetSyringeIdByName(name):
 M_SYR.TOT_SYR.SyringeName = M_SYR.GetSyringeIdByName("Syringe Name")
 ```
 
+## Adding a syringe to Encyclopedia.
+```lua
+Encyclopedia.AddSyringe(itemTab)
+```
+* **`ItemTab`: 'table'. A table containing the main arguments for the item.**
+
+List of arguments in `ItemTab`:
+* [General Pocket item arguments](https://github.com/AgentCucco/encyclopedia-docs/wiki/Adding-Pocket-items)
+* `ID`: 'number'. The ID of your syringe. (Registered with GetSyringeIDByName)
+
+**Note: Make sure to ONLY call this function after adding your syringe to M_SYR.EFF_TAB, otherwise the mod will error.**
+
 ## Get the player using an item or card.
 ```lua
 M_SYR.GetPlayerUsingActive(itemID)
